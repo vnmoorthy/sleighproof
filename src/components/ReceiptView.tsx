@@ -15,7 +15,7 @@ export default function ReceiptView({ receipt: r }: { receipt: Receipt }) {
       <div className="text-center">
         <div className="text-2xl">🎁</div>
         <div className="text-[15px] font-bold tracking-widest">GIFT RECEIPT</div>
-        <div className="text-black/55">NAUGHTY OR SHIP · NORTH POLE</div>
+        <div className="text-black/55">SLEIGHPROOF · NORTH POLE</div>
         <div className="my-2 border-t border-dashed border-black/30" />
       </div>
       {row('Receipt', r.id)}

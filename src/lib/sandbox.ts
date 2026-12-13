@@ -21,7 +21,7 @@ export interface Sandbox {
  */
 export async function createSandbox(trialId: string, liveCode: string): Promise<Sandbox> {
   const id = `sbx_${trialId.split('_')[1]}`;
-  const dir = path.join(os.tmpdir(), 'naughty-or-ship', trialId);
+  const dir = path.join(os.tmpdir(), 'sleighproof', trialId);
   fs.mkdirSync(path.join(dir, 'test'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'cart.mjs'), liveCode);
   fs.copyFileSync(path.join(TOYSHOP_DIR, 'package.json'), path.join(dir, 'package.json'));

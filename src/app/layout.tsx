@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Naughty or Ship — no patch ships until it survives the trial',
+  title: 'Sleighproof — no patch ships until it survives the trial',
   description: 'A software factory where Factory Droids write the fix, an AI courtroom tries to break it, and only proven-Nice patches ship.',
 };
 

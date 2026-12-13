@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
-  <title id="t">Naughty or Ship</title>
+  <title id="t">Sleighproof</title>
   <desc id="d">No patch ships until it survives the trial. A gavel and a sleigh under a midnight sky.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -117,7 +117,7 @@
   <g text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="640" y="150" font-size="18" letter-spacing="7" fill="#9fb3dc" font-weight="600">SLEIGH THE BACKLOG · VERCEL × FACTORY × ORION</text>
     <text x="640" y="268" font-size="112" font-weight="900" letter-spacing="-3" fill="#ffffff">
-      <tspan fill="url(#red)">Naughty</tspan><tspan fill="#9fb3dc" font-weight="300" font-size="84" dx="18" dy="-6">or</tspan><tspan fill="url(#gold)" dx="18" dy="6">Ship</tspan>
+      <tspan fill="url(#red)">Sleigh</tspan><tspan fill="url(#gold)">proof</tspan>
     </text>
     <text x="640" y="322" font-size="28" fill="#e9f1ff" font-weight="500">No patch ships until it survives the trial.</text>
   </g>

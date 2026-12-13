@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.svg" alt="Naughty or Ship: no patch ships until it survives the trial" width="100%" />
+<img src="docs/hero.svg" alt="Sleighproof: no patch ships until it survives the trial" width="100%" />
 
 <h3>No patch ships until it survives the trial.</h3>
 
@@ -29,9 +29,9 @@
 
 ---
 
-<p align="center"><b>🎄 Live showcase:</b> <a href="https://naughty-or-ship.vercel.app">naughty-or-ship.vercel.app</a> (break the Toy Shop, replay real recorded trials) · <b>🎞 Deck:</b> <a href="deck/index.html">deck/index.html</a> · <a href="deck/naughty-or-ship.pptx">.pptx</a></p>
+<p align="center"><b>🎄 Live showcase:</b> <a href="https://sleighproof.vercel.app">sleighproof.vercel.app</a> (break the Toy Shop, replay real recorded trials) · <b>🎞 Deck:</b> <a href="deck/index.html">deck/index.html</a> · <a href="deck/sleighproof.pptx">.pptx</a></p>
 
-**Naughty or Ship** is a software factory that takes backlog fixes off your plate, and it is built so you can trust what comes out of it. Production files the ticket itself. A real **Factory Droid** writes the patch, headless, in an isolated sandbox. Then the patch goes **on trial**: a Claude **Prosecutor** writes adversarial tests built to break it, a **Defender** objects to unfair ones, and a **Judge** rules. A **deterministic gate** gets the final say, so the LLMs can't vote a red test green. Patches that fail are **Naughty** and go back to the Droid with the failing tests. Patches that pass are **Nice**: they ship to production with a signed **Gift Receipt**, and you can roll them back with one tap.
+**Sleighproof** is a software factory that takes backlog fixes off your plate, and it is built so you can trust what comes out of it. Production files the ticket itself. A real **Factory Droid** writes the patch, headless, in an isolated sandbox. Then the patch goes **on trial**: a Claude **Prosecutor** writes adversarial tests built to break it, a **Defender** objects to unfair ones, and a **Judge** rules. A **deterministic gate** gets the final say, so the LLMs can't vote a red test green. Patches that fail are **Naughty** and go back to the Droid with the failing tests. Patches that pass are **Nice**: they ship to production with a signed **Gift Receipt**, and you can roll them back with one tap.
 
 > Droids write it. The court tries it. Vercel ships it. The receipt proves it.
 
@@ -46,7 +46,7 @@
 | Court costs (Claude) + Droid | $0.26 | $0.24 |
 | Defender objections sustained | 0 (Judge overruled all) | 0 |
 
-The Droid's first patch was a correct, minimal fix for the ticket as written. It would have passed code review. It still let a $9.99 cart be charged -$15.00. **That's the gap Naughty or Ship closes.**
+The Droid's first patch was a correct, minimal fix for the ticket as written. It would have passed code review. It still let a $9.99 cart be charged -$15.00. **That's the gap Sleighproof closes.**
 
 ## Why
 
@@ -56,7 +56,7 @@ Agents now write code faster than humans can review it. The bottleneck has moved
 - **LLM-as-judge alone isn't enough.** A model can be talked into approving anything. Tests can't.
 - **Tests alone aren't enough either.** An agent that writes its own tests grades its own homework.
 
-Naughty or Ship separates the roles. One agent writes the fix, a different agent attacks it, and code decides. Every prosecutor test has to **fail on the original code** first, which shows it actually targets the bug. Then it has to **pass on the patch**. A patch that clears both bars has been tested more adversarially than most human PRs.
+Sleighproof separates the roles. One agent writes the fix, a different agent attacks it, and code decides. Every prosecutor test has to **fail on the original code** first, which shows it actually targets the bug. Then it has to **pass on the patch**. A patch that clears both bars has been tested more adversarially than most human PRs.
 
 ## How it works
 
@@ -135,8 +135,8 @@ sequenceDiagram
 ## Quickstart
 
 ```bash
-git clone https://github.com/vnmoorthy/naughty-or-ship.git
-cd naughty-or-ship
+git clone https://github.com/vnmoorthy/sleighproof.git
+cd sleighproof
 npm i
 npm i -g droid              # Factory Droid CLI
 cp .env.example .env.local  # then add FACTORY_API_KEY and ANTHROPIC_API_KEY

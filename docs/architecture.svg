@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
-  <title id="t">Naughty or Ship architecture</title>
+  <title id="t">Sleighproof architecture</title>
   <desc id="d">Toy Shop error reporter files a card on the North Pole Board; the Trial Orchestrator runs a Factory Droid in a sandbox, then a Prosecutor, Defender and Judge; a deterministic gate decides Naughty or Nice; Nice patches ship with a Gift Receipt; every event is stored in an append-only ledger.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -37,7 +37,7 @@
   <rect width="1280" height="720" fill="url(#bg)"/>
   <rect width="1280" height="720" fill="url(#grid)"/>
 
-  <text x="40" y="44" class="t" style="font-size:24px">Naughty or Ship <tspan fill="#f6c453">· architecture</tspan></text>
+  <text x="40" y="44" class="t" style="font-size:24px">Sleighproof <tspan fill="#f6c453">· architecture</tspan></text>
   <text x="1240" y="44" class="m" text-anchor="end">every arrow is an event in the ledger</text>
 
   <!-- ROW 1 -->

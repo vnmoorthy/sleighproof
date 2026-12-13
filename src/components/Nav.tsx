@@ -19,7 +19,7 @@ export default function Nav() {
         <Link href="/" className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-gold to-naughty text-lg shadow-lg">⚖️</span>
           <span className="leading-tight">
-            <span className="font-display block text-lg font-bold">Naughty <span className="text-gold">or</span> Ship</span>
+            <span className="font-display block text-lg font-bold">Sleigh<span className="text-gold">proof</span></span>
             <span className="block text-[10px] uppercase tracking-[0.2em] text-frost/50">the courtroom for autonomous code</span>
           </span>
         </Link>

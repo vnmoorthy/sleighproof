@@ -8,7 +8,7 @@ import { liveVersion } from './store';
 /** Execute checkout() from the currently-live version of cart.mjs in a child process (so shipping a fix is a real code swap). */
 export function runCheckout(items: { id: string; qty: number }[], codes: string[]): Promise<{ ok: boolean; result?: unknown; error?: string; stack?: string; version: number }> {
   const lv = liveVersion();
-  const dir = path.join(os.tmpdir(), 'naughty-or-ship', 'live');
+  const dir = path.join(os.tmpdir(), 'sleighproof', 'live');
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `cart-v${lv.version}.mjs`);
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== lv.code) fs.writeFileSync(file, lv.code);

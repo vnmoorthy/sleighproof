@@ -7,7 +7,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from lxml import etree
 
-OUT = "/Users/moorthy/Downloads/Projects/Sleigh the backlog/app/deck/naughty-or-ship.pptx"
+OUT = "/Users/moorthy/Downloads/Projects/Sleigh the backlog/app/deck/sleighproof.pptx"
 
 NIGHT = RGBColor(0x07, 0x0D, 0x26)
 NAVY2 = RGBColor(0x13, 0x22, 0x4C)
@@ -121,7 +121,7 @@ def kicker(slide, t):
 
 
 def footer(slide, n):
-    text(slide, 0.9, 7.0, 6, 0.3, "NAUGHTY OR SHIP", size=10, color=DIM, bold=True, font=MONO)
+    text(slide, 0.9, 7.0, 6, 0.3, "SLEIGHPROOF", size=10, color=DIM, bold=True, font=MONO)
     text(slide, 11.4, 7.0, 1.1, 0.3, f"{n} / 10", size=10, color=DIM, font=MONO, align=PP_ALIGN.RIGHT)
 
 
@@ -263,7 +263,7 @@ st = stamp(s, 10.1, 5.45, 2.5, 0.9, "NICE ✓", GOLD, 8, size=38, fill=RGBColor(
 footer(s, 1)
 set_transition(s, 0)
 set_animations(s, [(k, 100, "fade"), (t, 300, "zoom"), (tg, 800, "fly"), (sb, 1100, "fly"), (gh, 1400, "fly"), (gs, 1400, "fly"), (st, 1900, "zoom")])
-notes(s, "HOOK (0:00-0:15). \"Every team here can get an agent to write code. Nobody can get an agent's code merged without a human reading it. We built the fix: Naughty or Ship. No patch ships until it survives the trial.\"")
+notes(s, "HOOK (0:00-0:15). \"Every team here can get an agent to write code. Nobody can get an agent's code merged without a human reading it. We built the fix: Sleighproof. No patch ships until it survives the trial.\"")
 
 # ============ 2 PROBLEM ============
 s = new_slide()
@@ -507,7 +507,7 @@ for i, grp in enumerate(pl_sh):
         anims.append((g, 400 + i * 180 + j * 40, "zoom" if j == 1 else "fade"))
 anims.append((wd, 1400, "fly"))
 set_animations(s, anims)
-notes(s, "WHY IT WINS. \"Every company rolling out coding agents hits the same wall: who checks the agent's work? Naughty or Ship is that trust layer. It's agent-agnostic, so any agent can be the defendant. It's deterministic, because tests decide. It's auditable, with receipts and a replayable ledger. And it's autonomous, because Autopilot runs it overnight. The more agents you add, the more valuable the courtroom gets.\"")
+notes(s, "WHY IT WINS. \"Every company rolling out coding agents hits the same wall: who checks the agent's work? Sleighproof is that trust layer. It's agent-agnostic, so any agent can be the defendant. It's deterministic, because tests decide. It's auditable, with receipts and a replayable ledger. And it's autonomous, because Autopilot runs it overnight. The more agents you add, the more valuable the courtroom gets.\"")
 
 # ============ 10 CLOSE ============
 s = new_slide()
@@ -518,14 +518,14 @@ for i, (a_, col, b_) in enumerate(lines):
 repo = box(s, 2.9, 5.0, 7.53, 0.75, fill=RGBColor(0x0B, 0x16, 0x38), line=GOLD, radius=0.2, lw=2.5)
 tf = repo.text_frame; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
 p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
-r = p.add_run(); r.text = "github.com/vnmoorthy/naughty-or-ship"; r.font.name = MONO; r.font.size = Pt(20); r.font.color.rgb = GOLD
+r = p.add_run(); r.text = "github.com/vnmoorthy/sleighproof"; r.font.name = MONO; r.font.size = Pt(20); r.font.color.rgb = GOLD
 cl = text(s, 0.5, 5.95, 12.33, 0.5, "Sleigh your backlog. Sleep soundly for the holidays.", size=18, color=MUTE, italic=True, align=PP_ALIGN.CENTER)
 gnd = ground(s)
 sh = stamp(s, 10.0, 0.7, 2.6, 0.85, "SHIPPED", GOLD, -8, size=30, fill=RGBColor(0x0B, 0x16, 0x38))
 footer(s, 10)
 set_transition(s, 9)
 set_animations(s, [(ln_sh[0], 200, "fly"), (ln_sh[1], 700, "fly"), (ln_sh[2], 1200, "fly"), (ln_sh[3], 1700, "fly"), (repo, 2300, "zoom"), (cl, 2600, "fade"), (sh, 3000, "zoom")])
-notes(s, "CLOSE (2:45-3:00). \"Droids write it. The court tries it. Vercel ships it. The receipt proves it. That's Naughty or Ship. Sleigh your backlog, and sleep soundly for the holidays. Thank you.\" Leave the repo URL up during Q&A.")
+notes(s, "CLOSE (2:45-3:00). \"Droids write it. The court tries it. Vercel ships it. The receipt proves it. That's Sleighproof. Sleigh your backlog, and sleep soundly for the holidays. Thank you.\" Leave the repo URL up during Q&A.")
 
 prs.save(OUT)
 print("saved", OUT)

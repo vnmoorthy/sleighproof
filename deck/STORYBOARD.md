@@ -1,8 +1,8 @@
-# Naughty or Ship: 3-minute storyboard
+# Sleighproof: 3-minute storyboard
 
 **Event:** Sleigh the Backlog: Vercel × Factory × Orion Hackathon, SF, Dec 13 2026
 **Format:** about 50 s of slides, then about 75 s of live product, then about 55 s of slides to close.
-**Deck:** `deck/index.html` (motion deck: → / space / click to advance, F for fullscreen, `#N` in the URL jumps to slide N, `?static` shows final frames only). Backup: `deck/naughty-or-ship.pptx` (same 10 slides, speaker notes included).
+**Deck:** `deck/index.html` (motion deck: → / space / click to advance, F for fullscreen, `#N` in the URL jumps to slide N, `?static` shows final frames only). Backup: `deck/sleighproof.pptx` (same 10 slides, speaker notes included).
 
 ---
 
@@ -25,7 +25,7 @@
 
 | Time | On screen | Say (exact words) | Do |
 |---|---|---|---|
-| **0:00–0:15** | **Slide 1**: Title. The gavel slams, the NICE stamp lands. | "Every team in this room can get an agent to write code. Nobody here can merge that code without a human reading it first. So we built the fix. This is **Naughty or Ship**: no patch ships until it survives the trial." | Start on slide 1. Press → at the end. |
+| **0:00–0:15** | **Slide 1**: Title. The gavel slams, the NICE stamp lands. | "Every team in this room can get an agent to write code. Nobody here can merge that code without a human reading it first. So we built the fix. This is **Sleighproof**: no patch ships until it survives the trial." | Start on slide 1. Press → at the end. |
 | **0:15–0:30** | **Slide 2**: Problem. Tickets pile up, the "human review" bar stalls. | "Agents write code faster than humans can trust it. The bottleneck isn't writing the fix anymore. It's believing it. So every agent PR waits on a person, and the backlog grows anyway." | → |
 | **0:30–0:40** | **Slide 3**: "Don't build ~~another agent~~. Build the courtroom." | "So we didn't build another agent. We built the **courtroom**. One agent writes the fix, other agents attack it, and code decides the verdict." | → |
 | **0:40–0:50** | **Slide 4**: Conveyor: Elf → Droid → Trial → Verdict → Ship. | "Here's the whole factory. Production files the ticket, a real Factory Droid patches it in a sandbox, a court of Claude agents tries it, and only a Nice verdict ships. Let me show you, live." | Switch to **tab 2** (`/shop`). |
@@ -38,7 +38,7 @@
 | **2:10–2:22** | **Slide 7**: Proof. Numbers count up, the receipt prints. | "Real numbers: the Droid fixed it in about 26 seconds, in 12 turns. Zero tickets typed by a human. Every counted prosecutor test was verified to fail on the original code. Every ship has a SHA-256 receipt, and Return gift is a one-tap rollback." | → |
 | **2:22–2:34** | **Slide 8**: Sponsor tech. LIVE cards plus the dashed roadmap chips. | "Live today: Factory Droid, Claude for the whole court, Next.js 16 on Vercel. The dashed row is roadmap, and we're being straight about it: a Vercel Board adapter, the Vercel Sandbox runner, eve agents for the court, and a nightly Factory Automations 'Naughty Sweep' over the whole backlog." | → |
 | **2:34–2:46** | **Slide 9**: Why it wins. Four pillars. | "Every team adopting agents needs a trust layer. This one is agent-agnostic, deterministic, auditable, and autonomous. With Autopilot on, production errors become shipped fixes while you sleep. The more agents you add, the more valuable the courtroom gets." | → |
-| **2:46–3:00** | **Slide 10**: Close. The mantra lines stagger in, SHIPPED stamp, repo URL. | "**Droids write it. The court tries it. Vercel ships it. The receipt proves it.** That's Naughty or Ship. Sleigh your backlog, and sleep soundly for the holidays. Thank you." | Stop. Leave slide 10 up for Q&A. |
+| **2:46–3:00** | **Slide 10**: Close. The mantra lines stagger in, SHIPPED stamp, repo URL. | "**Droids write it. The court tries it. Vercel ships it. The receipt proves it.** That's Sleighproof. Sleigh your backlog, and sleep soundly for the holidays. Thank you." | Stop. Leave slide 10 up for Q&A. |
 
 ---
 
@@ -62,7 +62,7 @@ Then:
 | No card appears on the Board | Run a pre-typed `curl -X POST localhost:3000/api/elf/report` (with the saved error JSON payload) from a terminal, or go straight to **Replay**. |
 | Droid fails auth | Replay. Don't debug on stage. |
 | The verdict is NAUGHTY and round 2 is running long | Say: "That's the system working. It refused to ship." Then replay a NICE trial for the receipt. |
-| Projector or browser dies | Open `deck/naughty-or-ship.pptx` and present it from the speaker notes. |
+| Projector or browser dies | Open `deck/sleighproof.pptx` and present it from the speaker notes. |
 
 ---
 
