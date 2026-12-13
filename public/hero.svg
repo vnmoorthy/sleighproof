@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">Naughty or Ship</title>
+  <desc id="d">No patch ships until it survives the trial. A gavel and a sleigh under a midnight sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a1f"/>
+      <stop offset="0.55" stop-color="#0b1638"/>
+      <stop offset="1" stop-color="#16244f"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffd877" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffd877" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2ee59d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2ee59d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1b8"/>
+      <stop offset="0.45" stop-color="#f6c453"/>
+      <stop offset="1" stop-color="#c8891a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b6b"/>
+      <stop offset="1" stop-color="#c81e3a"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8673a"/>
+      <stop offset="1" stop-color="#5a2e14"/>
+    </linearGradient>
+    <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f1ff"/>
+      <stop offset="1" stop-color="#9fb3dc"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <pattern id="snow" width="160" height="160" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="20" r="1.6" fill="#fff" opacity="0.8"/>
+      <circle cx="70" cy="8" r="1" fill="#fff" opacity="0.6"/>
+      <circle cx="120" cy="40" r="2" fill="#fff" opacity="0.7"/>
+      <circle cx="40" cy="80" r="1.2" fill="#fff" opacity="0.55"/>
+      <circle cx="100" cy="110" r="1.8" fill="#fff" opacity="0.75"/>
+      <circle cx="150" cy="140" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="20" cy="140" r="2.2" fill="#fff" opacity="0.6"/>
+      <circle cx="85" cy="60" r="0.8" fill="#fff" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1280" height="640" fill="url(#sky)"/>
+  <ellipse cx="300" cy="120" rx="520" ry="150" fill="url(#aurora)"/>
+  <ellipse cx="980" cy="90" rx="380" ry="110" fill="url(#aurora)" opacity="0.7"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="80" cy="60" r="1.2" opacity="0.9"/><circle cx="190" cy="140" r="0.9" opacity="0.6"/>
+    <circle cx="260" cy="40" r="1.4" opacity="0.8"/><circle cx="420" cy="90" r="1" opacity="0.7"/>
+    <circle cx="520" cy="30" r="1.3" opacity="0.9"/><circle cx="640" cy="70" r="0.8" opacity="0.6"/>
+    <circle cx="730" cy="24" r="1.1" opacity="0.8"/><circle cx="850" cy="120" r="1" opacity="0.6"/>
+    <circle cx="1180" cy="40" r="1.3" opacity="0.9"/><circle cx="1230" cy="150" r="0.9" opacity="0.6"/>
+    <circle cx="1100" cy="200" r="1" opacity="0.5"/><circle cx="40" cy="220" r="1" opacity="0.5"/>
+    <circle cx="330" cy="200" r="0.8" opacity="0.5"/><circle cx="960" cy="40" r="1.2" opacity="0.8"/>
+  </g>
+  <!-- twinkle star -->
+  <g transform="translate(600 52)" fill="#fff6d8" filter="url(#glow)">
+    <path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z"/>
+  </g>
+
+  <!-- moon -->
+  <circle cx="1150" cy="105" r="150" fill="url(#moonGlow)"/>
+  <circle cx="1150" cy="105" r="58" fill="#fff4d6"/>
+  <circle cx="1172" cy="89" r="56" fill="#0b1638" opacity="0.92"/>
+
+  <!-- sleigh + reindeer silhouette crossing the moon -->
+  <g transform="translate(860 70) scale(0.75)" fill="#f6c453" opacity="0.95">
+    <!-- reindeer -->
+    <g>
+      <path d="M0 20 q10 -10 26 -6 l8 -10 l3 4 l-5 9 q10 2 14 10 l-6 3 q-4 -6 -10 -6 l-2 14 l-4 0 l-1 -12 q-8 0 -14 -2 l-3 14 l-4 0 l1 -14 q-5 -1 -3 -4z"/>
+      <path d="M33 4 l-4 -9 m4 9 l3 -10 m-3 10 l6 -6" stroke="#f6c453" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(60 6)">
+      <path d="M0 20 q10 -10 26 -6 l8 -10 l3 4 l-5 9 q10 2 14 10 l-6 3 q-4 -6 -10 -6 l-2 14 l-4 0 l-1 -12 q-8 0 -14 -2 l-3 14 l-4 0 l1 -14 q-5 -1 -3 -4z"/>
+      <path d="M33 4 l-4 -9 m4 9 l3 -10 m-3 10 l6 -6" stroke="#f6c453" stroke-width="1.6" fill="none"/>
+      <circle cx="40" cy="10" r="2.4" fill="#ff5a5a" filter="url(#glow)"/>
+    </g>
+    <path d="M-4 26 C -30 30, -40 36, -60 40" stroke="#f6c453" stroke-width="1.3" fill="none"/>
+    <!-- sleigh -->
+    <g transform="translate(-140 18)">
+      <path d="M8 18 h62 q14 0 20 -14 l6 0 q-4 26 -26 30 h-56 q-12 0 -14 -10z"/>
+      <path d="M0 40 h86 q10 0 14 -8" stroke="#f6c453" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="20" y="4" width="26" height="16" rx="3"/>
+    </g>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M0 520 C 180 470, 330 500, 480 480 S 820 440, 980 470 S 1200 500, 1280 480 V 640 H 0 Z" fill="#22356b" opacity="0.65"/>
+  <!-- pine trees -->
+  <g fill="#0f3d36">
+    <path d="M70 520 l28 -80 l28 80z"/><path d="M80 490 l18 -60 l18 60z"/>
+    <path d="M140 528 l22 -62 l22 62z"/>
+    <path d="M1150 512 l30 -90 l30 90z"/><path d="M1162 476 l18 -60 l18 60z"/>
+    <path d="M1215 520 l22 -60 l22 60z"/>
+  </g>
+  <g fill="#e9f1ff" opacity="0.85">
+    <path d="M90 462 l8 -22 l8 22 q-8 -4 -16 0z"/><path d="M1172 446 l8 -24 l8 24 q-8 -4 -16 0z"/>
+  </g>
+  <!-- foreground snow -->
+  <path d="M0 560 C 200 530, 420 555, 640 545 S 1050 528, 1280 552 V 640 H 0 Z" fill="url(#snowHill)"/>
+
+  <!-- wordmark block -->
+  <g text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="640" y="150" font-size="18" letter-spacing="7" fill="#9fb3dc" font-weight="600">SLEIGH THE BACKLOG · VERCEL × FACTORY × ORION</text>
+    <text x="640" y="268" font-size="112" font-weight="900" letter-spacing="-3" fill="#ffffff">
+      <tspan fill="url(#red)">Naughty</tspan><tspan fill="#9fb3dc" font-weight="300" font-size="84" dx="18" dy="-6">or</tspan><tspan fill="url(#gold)" dx="18" dy="6">Ship</tspan>
+    </text>
+    <text x="640" y="322" font-size="28" fill="#e9f1ff" font-weight="500">No patch ships until it survives the trial.</text>
+  </g>
+
+  <!-- gavel motif (left) -->
+  <g transform="translate(190 360) rotate(-28)">
+    <rect x="-8" y="0" width="16" height="140" rx="7" fill="url(#wood)"/>
+    <rect x="-62" y="-36" width="124" height="54" rx="12" fill="url(#wood)"/>
+    <rect x="-70" y="-40" width="18" height="62" rx="6" fill="url(#gold)"/>
+    <rect x="52" y="-40" width="18" height="62" rx="6" fill="url(#gold)"/>
+  </g>
+  <ellipse cx="250" cy="522" rx="80" ry="12" fill="#5a2e14" opacity="0.9"/>
+  <rect x="180" y="498" width="140" height="24" rx="6" fill="url(#wood)"/>
+  <!-- impact sparks -->
+  <g stroke="#f6c453" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
+    <path d="M330 470 l20 -12"/><path d="M336 492 l24 0"/><path d="M326 448 l12 -18"/>
+  </g>
+
+  <!-- verdict stamps (right) -->
+  <g transform="translate(1000 430) rotate(-10)">
+    <rect x="-118" y="-38" width="236" height="76" rx="10" fill="none" stroke="#ff4d5e" stroke-width="5"/>
+    <rect x="-108" y="-28" width="216" height="56" rx="6" fill="none" stroke="#ff4d5e" stroke-width="1.5" opacity="0.7"/>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="38" font-weight="900" fill="#ff4d5e" letter-spacing="6">NAUGHTY</text>
+  </g>
+  <g transform="translate(1060 505) rotate(6)">
+    <rect x="-96" y="-32" width="192" height="64" rx="10" fill="#0b1638" stroke="url(#gold)" stroke-width="5"/>
+    <text x="0" y="13" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="900" fill="url(#gold)" letter-spacing="6">NICE ✓</text>
+  </g>
+
+  <!-- pipeline chips -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle">
+    <g transform="translate(408 392)">
+      <rect x="-70" y="-20" width="140" height="40" rx="20" fill="#13224c" stroke="#2ee59d" stroke-width="1.5"/>
+      <text y="5" fill="#2ee59d">ELF FILES</text>
+    </g>
+    <g transform="translate(560 392)">
+      <rect x="-60" y="-20" width="120" height="40" rx="20" fill="#13224c" stroke="#7aa2ff" stroke-width="1.5"/>
+      <text y="5" fill="#7aa2ff">DROID</text>
+    </g>
+    <g transform="translate(712 392)">
+      <rect x="-70" y="-20" width="140" height="40" rx="20" fill="#13224c" stroke="#ff6b6b" stroke-width="1.5"/>
+      <text y="5" fill="#ff6b6b">ON TRIAL</text>
+    </g>
+    <g transform="translate(864 392)">
+      <rect x="-60" y="-20" width="120" height="40" rx="20" fill="#f6c453"/>
+      <text y="5" fill="#0b1638">SHIP</text>
+    </g>
+    <g stroke="#9fb3dc" stroke-width="2" stroke-dasharray="4 5" opacity="0.8">
+      <path d="M480 392 h18"/><path d="M622 392 h18"/><path d="M784 392 h18"/>
+    </g>
+  </g>
+
+  <text x="640" y="462" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#9fb3dc" font-style="italic">Sleigh your backlog. Sleep soundly for the holidays.</text>
+
+  <!-- falling snow overlay -->
+  <rect width="1280" height="640" fill="url(#snow)" opacity="0.7"/>
+  <rect width="1280" height="640" fill="url(#snow)" opacity="0.35" transform="translate(60 45) scale(1.4)"/>
+
+  <!-- sleigh trail sparkle on snow -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#22356b" text-anchor="middle" font-weight="700">
+    <text x="640" y="610" letter-spacing="3">FACTORY DROID  ·  CLAUDE  ·  VERCEL  ·  NEXT.JS 16</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+.env
+.env.local
+.env*.local
+data/state.json
+data/releases
+.claude
+node_modules
+.next

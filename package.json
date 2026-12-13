@@ -1,17 +1,24 @@
 {
-  "name": "app",
-  "version": "0.1.0",
+  "name": "naughty-or-ship",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "demo": "next build && next start -H 0.0.0.0 -p 3000",
+    "toyshop:test": "node --test toyshop/test/*.test.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@types/qrcode": "^1.5.6",
+    "motion": "^15.0.2",
     "next": "16.5.1",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

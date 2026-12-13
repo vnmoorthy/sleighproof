@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-night: #060a18;
+  --color-panel: #0d1430;
+  --color-gold: #f5c451;
+  --color-naughty: #ff3b5c;
+  --color-nice: #2ee59d;
+  --color-frost: #a9c7ff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html, body { background: #060a18; color: #e8edff; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(80, 110, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(46, 229, 157, 0.08), transparent 60%),
+    #060a18;
+  min-height: 100vh;
 }
+.glass { background: linear-gradient(180deg, rgba(20, 30, 70, 0.55), rgba(10, 16, 40, 0.55)); border: 1px solid rgba(169, 199, 255, 0.12); backdrop-filter: blur(10px); }
+.glow-gold { box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.35), 0 10px 40px -10px rgba(245, 196, 81, 0.45); }
+.glow-red { box-shadow: 0 0 0 1px rgba(255, 59, 92, 0.4), 0 10px 40px -10px rgba(255, 59, 92, 0.5); }
+.glow-green { box-shadow: 0 0 0 1px rgba(46, 229, 157, 0.4), 0 10px 40px -10px rgba(46, 229, 157, 0.5); }
+.font-display { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.02em; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(169, 199, 255, 0.2); border-radius: 9px; }
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.receipt { background: #fbf8ef; color: #1b1b1b; font-family: var(--font-geist-mono), ui-monospace, monospace;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x,
+        linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat; }
+@keyframes belt { from { background-position: 0 0; } to { background-position: 40px 0; } }
+.belt { background-image: repeating-linear-gradient(90deg, rgba(169,199,255,0.10) 0 20px, transparent 20px 40px); animation: belt 1s linear infinite; }
+@keyframes shake { 0%,100% { transform: translate(0,0) } 20% { transform: translate(-6px,3px) } 40% { transform: translate(6px,-3px) } 60% { transform: translate(-4px,2px) } 80% { transform: translate(4px,-2px) } }
+.shake { animation: shake 0.45s ease-in-out; }
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+@keyframes caret { 50% { opacity: 0 } }
+.caret::after { content: '▍'; margin-left: 2px; animation: caret 1s steps(1) infinite; color: #f5c451; }

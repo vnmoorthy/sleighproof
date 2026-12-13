@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+  <title id="t">Naughty or Ship architecture</title>
+  <desc id="d">Toy Shop error reporter files a card on the North Pole Board; the Trial Orchestrator runs a Factory Droid in a sandbox, then a Prosecutor, Defender and Judge; a deterministic gate decides Naughty or Nice; Nice patches ship with a Gift Receipt; every event is stored in an append-only ledger.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060c24"/>
+      <stop offset="1" stop-color="#0f1b40"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a1"/>
+      <stop offset="1" stop-color="#e0a632"/>
+    </linearGradient>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c9d6f5"/>
+    </marker>
+    <marker id="arwRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff5a6a"/>
+    </marker>
+    <marker id="arwGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f6c453"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <style>
+      .box { fill: #111f48; stroke: #2b3f7a; stroke-width: 1.5; }
+      .t { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ffffff; font-weight: 800; font-size: 19px; }
+      .s { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #a9b8e0; font-size: 13.5px; }
+      .m { font-family: ui-monospace, Menlo, monospace; font-size: 12px; fill: #7f93c9; }
+      .k { font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+      .lbl { font-family: ui-monospace, Menlo, monospace; font-size: 12px; fill: #c9d6f5; }
+      .flow { fill: none; stroke: #c9d6f5; stroke-width: 2; marker-end: url(#arw); }
+      .dash { fill: none; stroke: #5d74b3; stroke-width: 1.5; stroke-dasharray: 4 5; marker-end: url(#arw); }
+    </style>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <text x="40" y="44" class="t" style="font-size:24px">Naughty or Ship <tspan fill="#f6c453">· architecture</tspan></text>
+  <text x="1240" y="44" class="m" text-anchor="end">every arrow is an event in the ledger</text>
+
+  <!-- ROW 1 -->
+  <!-- Toy Shop -->
+  <g transform="translate(40 80)">
+    <rect class="box" width="250" height="130" rx="14" style="stroke:#2ee59d"/>
+    <text x="18" y="26" class="k" fill="#2ee59d">01 · PRODUCTION</text>
+    <text x="18" y="54" class="t">North Pole Toy Shop</text>
+    <text x="18" y="78" class="s">/shop checkout crashes on</text>
+    <text x="18" y="96" class="s">promo 'santa50' → TypeError</text>
+    <text x="18" y="118" class="m">Elf reporter → POST /api/elf/report</text>
+  </g>
+  <!-- Board -->
+  <g transform="translate(350 80)">
+    <rect class="box" width="250" height="130" rx="14"/>
+    <text x="18" y="26" class="k" fill="#7aa2ff">02 · INTAKE</text>
+    <text x="18" y="54" class="t">North Pole Board</text>
+    <text x="18" y="78" class="s">auto-filed card, no human typing</text>
+    <g class="m" transform="translate(18 100)">
+      <rect width="42" height="18" rx="4" fill="#1b2c5f"/><text x="5" y="13" fill="#c9d6f5">Filed</text>
+      <rect x="46" width="42" height="18" rx="4" fill="#1b2c5f"/><text x="50" y="13" fill="#c9d6f5">Droid</text>
+      <rect x="92" width="40" height="18" rx="4" fill="#1b2c5f"/><text x="95" y="13" fill="#c9d6f5">Trial</text>
+      <rect x="136" width="34" height="18" rx="4" fill="#3a1830"/><text x="141" y="13" fill="#ff8a95">N/N</text>
+      <rect x="174" width="40" height="18" rx="4" fill="#3b3115"/><text x="177" y="13" fill="#f6c453">Ship</text>
+    </g>
+  </g>
+  <!-- Orchestrator -->
+  <g transform="translate(660 80)">
+    <rect class="box" width="280" height="130" rx="14" style="stroke:#f6c453;stroke-width:2"/>
+    <text x="18" y="26" class="k" fill="#f6c453">03 · CONTROL PLANE</text>
+    <text x="18" y="54" class="t">Trial Orchestrator</text>
+    <text x="18" y="78" class="s">POST /api/trials · rounds ≤ 3</text>
+    <text x="18" y="96" class="s">streams every step to the UI</text>
+    <text x="18" y="118" class="m">GET /api/trials/[id]/events (SSE)</text>
+  </g>
+  <!-- Autopilot -->
+  <g transform="translate(1000 80)">
+    <rect class="box" width="240" height="130" rx="14" style="stroke-dasharray:6 5"/>
+    <text x="18" y="26" class="k" fill="#b48cff">AUTOPILOT</text>
+    <text x="18" y="54" class="t">Factory keeps running</text>
+    <text x="18" y="78" class="s">production error = trial,</text>
+    <text x="18" y="96" class="s">no button press required</text>
+    <text x="18" y="118" class="m">while you sleep</text>
+  </g>
+
+  <!-- ROW 2 -->
+  <!-- Droid -->
+  <g transform="translate(350 280)">
+    <rect class="box" width="290" height="150" rx="14" style="stroke:#7aa2ff"/>
+    <rect x="10" y="10" width="270" height="130" rx="10" fill="none" stroke="#7aa2ff" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+    <text x="24" y="34" class="k" fill="#7aa2ff">04 · SANDBOX · fresh clone</text>
+    <text x="24" y="62" class="t">Factory Droid</text>
+    <text x="24" y="86" class="s">headless, patches cart.mjs</text>
+    <text x="24" y="104" class="s">tool calls stream live</text>
+    <text x="24" y="126" class="m">droid exec --auto medium -o stream-json</text>
+  </g>
+  <!-- Court -->
+  <g transform="translate(680 280)">
+    <rect class="box" width="320" height="150" rx="14" style="stroke:#ff6b6b"/>
+    <text x="18" y="28" class="k" fill="#ff6b6b">05 · THE TRIAL (Claude)</text>
+    <g transform="translate(16 44)">
+      <rect width="92" height="90" rx="10" fill="#2a1430"/>
+      <text x="46" y="28" text-anchor="middle" class="t" style="font-size:14px">Prosecutor</text>
+      <text x="46" y="48" text-anchor="middle" class="m" fill="#ff8a95">haiku</text>
+      <text x="46" y="70" text-anchor="middle" class="m">edge-case</text>
+      <text x="46" y="84" text-anchor="middle" class="m">tests</text>
+    </g>
+    <g transform="translate(114 44)">
+      <rect width="92" height="90" rx="10" fill="#132a3a"/>
+      <text x="46" y="28" text-anchor="middle" class="t" style="font-size:14px">Defender</text>
+      <text x="46" y="48" text-anchor="middle" class="m" fill="#7fd8ff">haiku</text>
+      <text x="46" y="70" text-anchor="middle" class="m">objects to</text>
+      <text x="46" y="84" text-anchor="middle" class="m">bad tests</text>
+    </g>
+    <g transform="translate(212 44)">
+      <rect width="92" height="90" rx="10" fill="#33290f"/>
+      <text x="46" y="28" text-anchor="middle" class="t" style="font-size:14px">Judge</text>
+      <text x="46" y="48" text-anchor="middle" class="m" fill="#f6c453">sonnet</text>
+      <text x="46" y="70" text-anchor="middle" class="m">rules on</text>
+      <text x="46" y="84" text-anchor="middle" class="m">objections</text>
+    </g>
+  </g>
+  <!-- Gate -->
+  <g transform="translate(1040 280)">
+    <rect class="box" width="200" height="150" rx="14" style="stroke:#f6c453"/>
+    <text x="16" y="28" class="k" fill="#f6c453">06 · GATE (code)</text>
+    <text x="16" y="56" class="t">Deterministic</text>
+    <text x="16" y="78" class="t">Gate + Nice Score</text>
+    <text x="16" y="102" class="s">any red test = NAUGHTY</text>
+    <text x="16" y="120" class="s">LLM can only lower</text>
+    <text x="16" y="138" class="m">tests·blast·secrets</text>
+  </g>
+
+  <!-- Validity check note -->
+  <g transform="translate(40 280)">
+    <rect class="box" width="270" height="150" rx="14" style="fill:#0d1838"/>
+    <text x="18" y="28" class="k" fill="#2ee59d">VALIDITY CHECK</text>
+    <text x="18" y="56" class="t" style="font-size:17px">Tests must FAIL on</text>
+    <text x="18" y="78" class="t" style="font-size:17px">the ORIGINAL code</text>
+    <text x="18" y="102" class="s">proves they target the bug class,</text>
+    <text x="18" y="120" class="s">then suite runs on the patch in</text>
+    <text x="18" y="138" class="s">parallel sandbox runs (tile grid)</text>
+  </g>
+
+  <!-- ROW 3 -->
+  <!-- Ledger -->
+  <g transform="translate(40 510)">
+    <rect class="box" width="940" height="96" rx="14" style="fill:#0c1636;stroke:#5d74b3"/>
+    <text x="18" y="28" class="k" fill="#c9d6f5">07 · LEDGER · append-only event log</text>
+    <text x="18" y="56" class="t" style="font-size:17px">Replay any trial event by event</text>
+    <g class="m" transform="translate(330 44)">
+      <rect width="88" height="22" rx="5" fill="#16245a"/><text x="8" y="15" fill="#c9d6f5">elf.filed</text>
+      <rect x="96" width="104" height="22" rx="5" fill="#16245a"/><text x="104" y="15" fill="#c9d6f5">droid.tool</text>
+      <rect x="208" width="120" height="22" rx="5" fill="#16245a"/><text x="216" y="15" fill="#c9d6f5">tests.validity</text>
+      <rect x="336" width="104" height="22" rx="5" fill="#16245a"/><text x="344" y="15" fill="#c9d6f5">court.rule</text>
+      <rect x="448" width="104" height="22" rx="5" fill="#3b3115"/><text x="456" y="15" fill="#f6c453">verdict</text>
+    </g>
+    <text x="18" y="82" class="s">also the demo safety net: replay a past trial if a live step stalls</text>
+  </g>
+  <!-- Ship -->
+  <g transform="translate(1020 480)">
+    <rect width="220" height="150" rx="14" fill="url(#gold)"/>
+    <text x="16" y="28" class="k" fill="#5a3a06">08 · SHIP</text>
+    <text x="16" y="56" class="t" style="fill:#1a1405">Gift Receipt</text>
+    <text x="16" y="80" style="font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:13.5px;fill:#3d2b05">SHA-256 diff · sandbox ids</text>
+    <text x="16" y="98" style="font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:13.5px;fill:#3d2b05">tokens · cost · QR to shop</text>
+    <text x="16" y="124" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;fill:#3d2b05;font-weight:700">Return gift = rollback</text>
+    <text x="16" y="140" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;fill:#3d2b05;font-weight:700">Re-gift = re-apply</text>
+  </g>
+
+  <!-- FLOWS -->
+  <path class="flow" d="M290 145 H346"/>
+  <text x="300" y="134" class="lbl">files</text>
+  <path class="flow" d="M600 145 H656"/>
+  <text x="606" y="134" class="lbl">start</text>
+  <path class="flow" d="M1000 145 H944" style="stroke:#b48cff"/>
+  <text x="950" y="134" class="lbl" fill="#b48cff">auto</text>
+  <!-- orchestrator -> droid -->
+  <path class="flow" d="M720 210 V245 H495 V276"/>
+  <text x="560" y="238" class="lbl">ticket → workspace</text>
+  <!-- droid -> court -->
+  <path class="flow" d="M640 355 H676"/>
+  <text x="642" y="344" class="lbl">diff</text>
+  <!-- court -> gate -->
+  <path class="flow" d="M1000 355 H1036"/>
+  <!-- validity -> court link (dashed) -->
+  <!-- gate -> ship -->
+  <path d="M1140 430 V476" fill="none" stroke="#f6c453" stroke-width="2.5" marker-end="url(#arwGold)"/>
+  <text x="1150" y="460" class="lbl" fill="#f6c453">NICE</text>
+  <!-- naughty loop back to droid -->
+  <path d="M1070 430 V470 H495 V434" fill="none" stroke="#ff5a6a" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arwRed)"/>
+  <text x="620" y="462" class="lbl" fill="#ff8a95">NAUGHTY → failing tests back to Droid, round 2 (max 3)</text>
+  <!-- ship -> toy shop promote -->
+  <path d="M1130 630 V672 H20 V145 H36" fill="none" stroke="#f6c453" stroke-width="2.2" marker-end="url(#arwGold)"/>
+  <text x="440" y="664" class="lbl" fill="#f6c453">promote patched code to the live Toy Shop (versioned)</text>
+  <!-- events to ledger -->
+</svg>
