@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Sleighproof', description: 'No patch ships until it survives the trial.', images: ['/social-preview.png'] },
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${jetbrains.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
