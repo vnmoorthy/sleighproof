@@ -51,6 +51,7 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
   const valid = cur(last<{ valid: boolean; failOnOriginal: string[]; total: number }>(events, 'gate.validate'));
   const defense = cur(last<{ statement: string; objections: { test: string; reason: string }[] }>(events, 'defender.statement'));
   const ruling = cur(last<{ summary: string; rulings: { test: string; sustained: boolean; reason: string }[]; struck: string[] }>(events, 'judge.ruling'));
+  const followups = events.filter((e) => e.type === 'judge.followup').map((e) => e.data as { cardId: string; title: string });
   const verdicts = events.filter((e) => e.type === 'verdict');
   const verdict = verdicts.length ? (verdicts[verdicts.length - 1].data as { verdict: string; score: number; round: number; breakdown: { label: string; delta: number; ok: boolean }[]; failing: string[] }) : null;
   const shipped = last<{ receipt: Receipt; version: number }>(events, 'ship.done');
@@ -92,23 +93,23 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
         {/* header */}
         <div className="mb-4 flex flex-wrap items-start gap-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold/80">The People of the North Pole v. Droid Patch · {id}</p>
-            <h1 className="font-display mt-1 line-clamp-2 text-2xl font-bold md:text-3xl">{start?.title || 'Loading trial…'}</h1>
-            <p className="mt-1 text-xs text-frost/60">
+            <p className="hud-label">◉ case file // the people of the north pole v. droid patch · {id}</p>
+            <h1 className="font-display mt-2 line-clamp-2 text-2xl font-bold leading-tight text-white md:text-[28px]">{start?.title || 'Establishing uplink…'}</h1>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-frost/60">
               {start?.source === 'elf' ? '🧝 Filed by Elf on the Shelf from production' : '✍️ Filed by a human'} · base v{start?.baseVersion} · Round {round} · {elapsed}s · ${totalCost.toFixed(3)} court costs
               {start?.mode === 'fallback' && <span className="ml-2 rounded bg-gold/20 px-1.5 text-gold">fallback patcher</span>}
             </p>
           </div>
           <div className="flex gap-2">
-            {replaying && <span className="rounded-full bg-gold/20 px-3 py-1.5 text-xs text-gold">⏪ Replaying recorded run</span>}
-            <button onClick={() => { mounted.current = Date.now() + 1e9; setShowReceipt(false); setReplayKey((k) => k + 1); }} className="rounded-full border border-white/10 px-3 py-1.5 text-xs hover:border-gold/50">⏪ Replay trial</button>
-            {shipped && <button onClick={() => setShowReceipt(true)} className="rounded-full bg-nice px-3 py-1.5 text-xs font-semibold text-night">🧾 Gift receipt</button>}
-            <Link href="/" className="rounded-full border border-white/10 px-3 py-1.5 text-xs hover:border-white/30">← Board</Link>
+            {replaying && <span className="flicker self-center font-mono text-[11px] uppercase tracking-widest text-amber">◉ replaying recorded run</span>}
+            <button onClick={() => { mounted.current = Date.now() + 1e9; setShowReceipt(false); setReplayKey((k) => k + 1); }} className="btn-ghost">⏪ Replay trial</button>
+            {shipped && <button onClick={() => setShowReceipt(true)} className="btn-holo">Gift receipt</button>}
+            <Link href="/" className="btn-ghost">← Command</Link>
           </div>
         </div>
 
         {/* conveyor */}
-        <div className="glass relative mb-4 overflow-hidden rounded-2xl px-4 py-3">
+        <div className="glass relative mb-4 overflow-hidden rounded-sm px-4 py-3">
           <div className="belt absolute inset-x-0 bottom-0 h-1" />
           <div className="flex items-center justify-between gap-1">
             {STATIONS.map((s, i) => {
@@ -117,23 +118,23 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
               return (
                 <div key={s.id} className="flex flex-1 items-center gap-1">
                   <div className={`flex flex-col items-center gap-1 ${active ? 'scale-110' : ''} transition`}>
-                    <span className={`grid h-10 w-10 place-items-center rounded-xl text-lg ${done ? 'bg-nice/20' : active ? 'glow-gold bg-gold/20' : 'bg-white/5 opacity-50'}`}>{s.icon}</span>
-                    <span className={`text-[10px] uppercase tracking-wider ${active ? 'text-gold' : done ? 'text-nice' : 'text-frost/40'}`}>{s.label}</span>
+                    <span className={`relative grid h-11 w-11 place-items-center text-lg ${done ? 'border border-nice/50 bg-nice/10' : active ? 'glow-gold border border-cyan bg-cyan/15' : 'border border-cyan/10 bg-white/[0.02] opacity-50'}`} style={{ clipPath: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)' }}>{s.icon}</span>
+                    <span className={`font-mono text-[9.5px] uppercase tracking-[0.14em] ${active ? 'text-cyan text-glow' : done ? 'text-nice' : 'text-frost/40'}`}>{s.label}</span>
                   </div>
-                  {i < STATIONS.length - 1 && <div className={`mx-1 h-0.5 flex-1 rounded ${done ? 'bg-nice/50' : 'bg-white/10'}`} />}
+                  {i < STATIONS.length - 1 && <div className={`mx-1 h-[2px] flex-1 ${done ? 'bg-nice shadow-[0_0_8px_#39ff9c]' : active ? 'belt' : 'bg-cyan/10'}`} />}
                 </div>
               );
             })}
           </div>
           <div className="mt-2 flex gap-2">
             {verdicts.map((v, i) => (
-              <span key={i} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${v.data.verdict === 'NICE' ? 'bg-nice/20 text-nice' : 'bg-naughty/20 text-naughty'}`}>R{String(v.data.round)} {String(v.data.verdict)}</span>
+              <span key={i} className={`border px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest ${v.data.verdict === 'NICE' ? 'border-nice/40 bg-nice/10 text-nice' : 'border-naughty/40 bg-naughty/10 text-naughty'}`}>R{String(v.data.round)} · {String(v.data.verdict)}</span>
             ))}
           </div>
         </div>
 
         {(escalated || errored || tamper) && (
-          <div className="glass mb-4 flex items-center gap-3 rounded-2xl border-gold/40 p-3 text-sm">
+          <div className="glass mb-4 flex items-center gap-3 rounded-sm border-gold/40 p-3 text-sm">
             {tamper && <span className="text-naughty">🚨 Tamper detected: the patcher modified tests ({tamper.files.join(', ')}). Tests restored.</span>}
             {escalated && <span className="text-gold">🧝 {escalated.reason}</span>}
             {errored && <span className="text-naughty">Error: {errored.message}</span>}
@@ -143,10 +144,10 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.05fr_1.25fr_1fr]">
           {/* DROID */}
-          <section className="glass flex min-h-[520px] min-w-0 flex-col rounded-2xl">
-            <div className="flex items-center justify-between border-b border-white/5 px-4 py-2.5">
-              <span className="text-sm font-semibold">🤖 Factory Droid <span className="font-normal text-frost/50">· {droidInit?.model || 'droid exec'}</span></span>
-              <span className="font-mono text-[10px] text-frost/40">headless · stream-json</span>
+          <section className="glass flex min-h-[520px] min-w-0 flex-col rounded-sm">
+            <div className="flex items-center justify-between border-b border-cyan/10 px-4 py-2.5">
+              <span className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-cyan">◆ Factory Droid <span className="font-mono font-normal normal-case tracking-normal text-frost/50">· {droidInit?.model || 'droid exec'}</span></span>
+              <span className="font-mono text-[9.5px] uppercase tracking-widest text-frost/40">headless · stream-json</span>
             </div>
             <div ref={termRef} className="scroll-thin flex-1 space-y-1 overflow-auto p-3 font-mono text-[11.5px] leading-relaxed" style={{ maxHeight: 330 }}>
               {droidLines.map((e) => {
@@ -161,8 +162,8 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
               })}
               {stageId === 'droid' && <div className="caret text-frost/50">working</div>}
             </div>
-            <div className="border-t border-white/5 p-3">
-              <p className="mb-1.5 text-[11px] uppercase tracking-wider text-frost/50">The patch · cart.mjs</p>
+            <div className="border-t border-cyan/10 p-3">
+              <p className="hud-label mb-1.5">exhibit a · the patch · cart.mjs</p>
               <pre className="scroll-thin max-h-48 overflow-auto rounded-lg bg-black/40 p-2 font-mono text-[11px] leading-snug">
                 {(diff?.diff || 'waiting for the droid…').split('\n').filter((l) => !/^(diff --git|index |--- |\+\+\+ )/.test(l)).map((l, i) => (
                   <div key={i} className={l.startsWith('+') ? 'bg-nice/10 text-nice' : l.startsWith('-') ? 'bg-naughty/10 text-naughty' : l.startsWith('@@') ? 'text-frost/40' : 'text-frost/70'}>{l || ' '}</div>
@@ -173,7 +174,7 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
 
           {/* COURTROOM */}
           <section className="flex min-w-0 flex-col gap-4">
-            <Bench who="Prosecutor" icon="🗡️" model="claude-haiku-5.5" tone="naughty" thinking={thinking('prosecutor')}>
+            <Bench who="Prosecutor" icon="🗡️" model="claude-haiku-5.5 · red bench" tone="naughty" thinking={thinking('prosecutor')}>
               {pros && (
                 <>
                   <p className="text-[13.5px] leading-relaxed"><Typewriter text={pros.argument} /></p>
@@ -199,7 +200,8 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
               {ruling && (
                 <>
                   <p className="text-[13.5px] leading-relaxed"><Typewriter text={ruling.summary} /></p>
-                  {ruling.rulings.map((r) => <p key={r.test} className={`mt-1.5 text-[11.5px] ${r.sustained ? 'text-gold' : 'text-frost/70'}`}>{r.sustained ? '✅ Sustained — struck' : '❌ Overruled'}: “{r.test}” — {r.reason}</p>)}
+                  {ruling.rulings.map((r) => <p key={r.test} className={`mt-1.5 text-[11.5px] ${r.sustained ? 'text-amber' : 'text-frost/70'}`}>{r.sustained ? '✅ Sustained — struck' : '❌ Overruled'}: “{r.test}” — {r.reason}</p>)}
+                  {followups.length > 0 && <p className="mt-2 border-t border-amber/20 pt-2 font-mono text-[10.5px] uppercase tracking-wider text-amber">⚖ {followups.length} follow-up ticket{followups.length > 1 ? 's' : ''} filed to the board</p>}
                 </>
               )}
             </Bench>
@@ -207,9 +209,10 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
 
           {/* SANDBOX + VERDICT */}
           <section className="flex min-w-0 flex-col gap-4">
-            <div className="glass rounded-2xl p-4">
+            <div className="glass relative overflow-hidden rounded-sm p-4">
+              {stageId === 'sandbox' && <span className="scanbeam" />}
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold">📦 Sandbox runs</span>
+                <span className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-cyan">▦ Sandbox lattice</span>
                 <span className="font-mono text-[10px] text-frost/40">{runStart ? `${runs.length}/3 complete` : 'idle'}</span>
               </div>
               {testNames.length === 0 && <p className="text-xs text-frost/50">{stageId === 'sandbox' ? 'Booting 3 isolated runs…' : 'Waiting for evidence…'}</p>}
@@ -227,14 +230,14 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
                 ))}
               </div>
             </div>
-            <div className={`glass rounded-2xl p-4 ${verdict ? (verdict.verdict === 'NICE' ? 'glow-green' : 'glow-red') : ''}`}>
-              <p className="mb-2 text-sm font-semibold">⚖️ Deterministic gate</p>
+            <div className={`glass rounded-sm p-4 ${verdict ? (verdict.verdict === 'NICE' ? 'glow-green' : 'glow-red') : ''}`}>
+              <p className="font-display mb-2 text-[12px] font-bold uppercase tracking-[0.16em] text-cyan">⬢ Deterministic gate</p>
               {!verdict && <p className="text-xs text-frost/50">The LLMs argue. The tests decide. Any red test the Judge didn’t strike = NAUGHTY.</p>}
               {verdict && (
                 <>
                   <div className="flex items-end justify-between">
-                    <span className={`font-display text-3xl font-black ${verdict.verdict === 'NICE' ? 'text-nice' : 'text-naughty'}`}>{verdict.verdict}</span>
-                    <span className="text-right"><span className="block font-mono text-3xl font-bold tabular-nums">{verdict.score}</span><span className="text-[10px] uppercase tracking-wider text-frost/50">Nice score</span></span>
+                    <span className={`font-display text-4xl font-black tracking-wider text-glow ${verdict.verdict === 'NICE' ? 'text-nice' : 'text-naughty'}`}>{verdict.verdict}</span>
+                    <ScoreRing score={verdict.score} good={verdict.verdict === 'NICE'} />
                   </div>
                   <ul className="mt-3 space-y-1">
                     {verdict.breakdown.map((b) => (
@@ -246,7 +249,7 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
               )}
             </div>
             {shipped && (
-              <div className="glass glow-green rounded-2xl p-4 text-sm">
+              <div className="glass glow-green rounded-sm p-4 text-sm">
                 🛷 Shipped as <b className="text-nice">v{shipped.version}</b> to the live Toy Shop. <Link href="/shop" target="_blank" className="text-gold underline">Try checkout again ↗</Link>
               </div>
             )}
@@ -257,11 +260,17 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
       <AnimatePresence>
         {stamp && (
           <motion.div key={stamp.seq} className="pointer-events-none fixed inset-0 z-50 grid place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className={`absolute inset-0 ${stamp.verdict === 'NICE' ? 'bg-nice/10' : 'bg-naughty/15'}`} />
-            <motion.div initial={{ scale: 3.2, rotate: -24, opacity: 0 }} animate={{ scale: 1, rotate: -12, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-              className={`font-display rounded-3xl border-[10px] px-14 py-6 text-8xl font-black tracking-tight md:text-9xl ${stamp.verdict === 'NICE' ? 'border-nice text-nice' : 'shake border-naughty text-naughty'}`} style={{ textShadow: '0 0 40px currentColor' }}>
-              {stamp.verdict}
-            </motion.div>
+            <div className={`absolute inset-0 backdrop-blur-[2px] ${stamp.verdict === 'NICE' ? 'bg-nice/10' : 'bg-naughty/15'}`} />
+            <motion.div className={`absolute h-[60vmin] w-[60vmin] rounded-full border-2 ${stamp.verdict === 'NICE' ? 'border-nice' : 'border-naughty'}`} initial={{ scale: 0.2, opacity: 1 }} animate={{ scale: 2.4, opacity: 0 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
+            <motion.div className={`absolute h-[60vmin] w-[60vmin] rounded-full border ${stamp.verdict === 'NICE' ? 'border-nice' : 'border-naughty'}`} initial={{ scale: 0.2, opacity: 1 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ duration: 1.1, delay: 0.15, ease: 'easeOut' }} />
+            <div className="relative flex flex-col items-center">
+              <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mb-3 font-mono text-sm uppercase tracking-[0.6em] text-white/80">verdict of the court</motion.p>
+              <motion.div initial={{ scale: 3, opacity: 0, filter: 'blur(20px)' }} animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }} transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+                className={`font-display chroma border-y-4 px-10 py-4 text-7xl font-black tracking-[0.12em] md:text-[140px] ${stamp.verdict === 'NICE' ? 'border-nice text-nice' : 'shake border-naughty text-naughty'}`}>
+                {stamp.verdict}
+              </motion.div>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-4 font-mono text-xs uppercase tracking-[0.4em] text-white/70">{stamp.verdict === 'NICE' ? 'cleared for shipment' : 'returned to the droid'}</motion.p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -279,14 +288,31 @@ export default function Court({ id, startReplay }: { id: string; startReplay: bo
 }
 
 function Bench({ who, icon, model, tone, thinking, children }: { who: string; icon: string; model: string; tone: 'naughty' | 'frost' | 'gold'; thinking: boolean; children: React.ReactNode }) {
-  const ring = tone === 'naughty' ? 'border-l-naughty' : tone === 'gold' ? 'border-l-gold' : 'border-l-frost';
+  const c = tone === 'naughty' ? 'text-naughty' : tone === 'gold' ? 'text-amber' : 'text-cyan';
+  const bar = tone === 'naughty' ? 'bg-naughty' : tone === 'gold' ? 'bg-amber' : 'bg-cyan';
   return (
-    <div className={`glass rounded-2xl border-l-4 ${ring} p-4`}>
+    <div className={`glass relative overflow-hidden rounded-sm p-4 pl-5 ${thinking ? 'glow-gold' : ''}`}>
+      <span className={`absolute inset-y-3 left-0 w-[3px] ${bar} shadow-[0_0_12px_currentColor] ${c}`} />
+      {thinking && <span className="scanbeam" />}
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-semibold">{icon} {who}</span>
-        <span className="font-mono text-[10px] text-frost/40">{model}</span>
+        <span className={`font-display text-[12px] font-bold uppercase tracking-[0.18em] ${c}`}>{icon} {who}</span>
+        <span className="font-mono text-[9.5px] uppercase tracking-widest text-frost/40">{model}</span>
       </div>
-      {thinking ? <p className="flex items-center gap-2 text-xs text-frost/60"><span className="pulse-dot h-2 w-2 rounded-full bg-gold" /> deliberating…</p> : children || <p className="text-xs text-frost/40">Awaiting the case.</p>}
+      {thinking ? <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frost/70"><span className="pulse-dot h-2 w-2 rounded-full bg-cyan" /> deliberating<span className="caret" /></p> : children || <p className="font-mono text-[11px] uppercase tracking-widest text-frost/30">awaiting the case</p>}
+    </div>
+  );
+}
+
+function ScoreRing({ score, good }: { score: number; good: boolean }) {
+  const r = 30, c = 2 * Math.PI * r;
+  const col = good ? '#39ff9c' : '#ff3366';
+  return (
+    <div className="relative h-20 w-20">
+      <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90">
+        <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(61,245,255,.12)" strokeWidth="5" />
+        <motion.circle cx="40" cy="40" r={r} fill="none" stroke={col} strokeWidth="5" strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: good ? c * (1 - score / 100) : 0 }} transition={{ duration: 1.2, ease: 'easeOut' }} style={{ filter: `drop-shadow(0 0 6px ${col})` }} />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center"><div>{good ? <div className="font-display text-xl font-bold tabular-nums text-white">{score}</div> : <div className="font-display text-sm font-black tracking-wider text-naughty">FAIL</div>}<div className="font-mono text-[7.5px] uppercase tracking-widest text-frost/50">{good ? 'nice score' : 'hard gate'}</div></div></div>
     </div>
   );
 }

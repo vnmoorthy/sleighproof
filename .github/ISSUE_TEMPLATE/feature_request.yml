@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose a new court role, gate rule, adapter, or UI improvement.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today? Who hits it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Sleighproof do? Sketch the flow, API, or UI.
+    validations:
+      required: true
+  - type: dropdown
+    id: trust
+    attributes:
+      label: Does this change what can reach production?
+      description: Anything that touches the gate, the court's verdict, or the ship path gets extra review.
+      options:
+        - "No"
+        - "Yes, it changes the gate, court, or ship path"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to open a PR for this.

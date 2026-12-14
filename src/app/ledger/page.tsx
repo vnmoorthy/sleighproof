@@ -9,11 +9,12 @@ export default function Ledger() {
     <>
       <Nav />
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-6 py-6">
-        <h1 className="font-display text-3xl font-bold">📜 The Naughty or Nice Ledger</h1>
+        <p className="hud-label">◉ immutable record · append-only event log</p>
+        <h1 className="font-display mt-2 text-3xl font-black tracking-[0.1em] text-white">THE NAUGHTY <span className="text-naughty text-glow">/</span> NICE <span className="holo-text">LEDGER</span></h1>
         <p className="mt-1 text-sm text-frost/60">Every trial is an append-only event log. Replay any of them, event by event.</p>
-        <div className="glass mt-5 overflow-hidden rounded-2xl">
+        <div className="glass mt-5 overflow-hidden rounded-sm">
           <table className="w-full text-sm">
-            <thead className="bg-white/5 text-left text-[11px] uppercase tracking-wider text-frost/50">
+            <thead className="border-b border-cyan/15 bg-cyan/[0.04] text-left font-mono text-[10px] uppercase tracking-[0.18em] text-cyan/70">
               <tr><th className="p-3">Trial</th><th>Ticket</th><th>Status</th><th>Rounds</th><th>Nice</th><th>Cost</th><th>When</th><th></th></tr>
             </thead>
             <tbody>
@@ -40,10 +41,10 @@ export default function Ledger() {
             </tbody>
           </table>
         </div>
-        <h2 className="mt-8 text-lg font-semibold">🛷 Release history</h2>
+        <h2 className="hud-label mt-8 text-[11px]">release history · click to swap the live build</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {(snap?.versions || []).map((v) => (
-            <button key={v.version} onClick={() => post('/api/rollback', { version: v.version })} className={`rounded-xl border px-3 py-2 text-left text-xs ${snap?.live.version === v.version ? 'border-nice/60 bg-nice/10' : 'border-white/10 hover:border-white/30'}`}>
+            <button key={v.version} onClick={() => post('/api/rollback', { version: v.version })} className={`glass rounded-sm px-3 py-2 text-left text-xs ${snap?.live.version === v.version ? 'border-nice/60 bg-nice/10' : 'border-white/10 hover:border-white/30'}`}>
               <b>v{v.version}</b> {snap?.live.version === v.version && <span className="text-nice">● live</span>}<br /><span className="text-frost/60">{v.note}</span>
             </button>
           ))}

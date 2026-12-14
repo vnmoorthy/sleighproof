@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/vnmoorthy/sleighproof/security/advisories/new
+    about: Report security issues privately. Please do not open a public issue.
+  - name: Live showcase
+    url: https://sleighproof.vercel.app
+    about: Break the Toy Shop and replay real recorded trials.
+  - name: Questions and ideas
+    url: https://github.com/vnmoorthy/sleighproof/discussions
+    about: Ask questions and share ideas with the community.

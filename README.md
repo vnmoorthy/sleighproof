@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.svg" alt="Sleighproof: no patch ships until it survives the trial" width="100%" />
+<img src="docs/hero-banner.png" alt="Sleighproof: no patch ships until it survives the trial" width="100%" />
 
 <h3>No patch ships until it survives the trial.</h3>
 
@@ -29,6 +29,15 @@
 
 ---
 
+<p align="center">
+  <a href="https://sleighproof.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/▶_LIVE_DEMO-sleighproof.vercel.app-3df5ff?style=for-the-badge&labelColor=02040a"></a>
+  <a href="https://github.com/vnmoorthy/sleighproof/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/vnmoorthy/sleighproof?style=for-the-badge&color=ff2bd6&labelColor=02040a&logo=github"></a>
+  <a href="https://github.com/vnmoorthy/sleighproof/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/vnmoorthy/sleighproof/ci.yml?style=for-the-badge&labelColor=02040a&label=CI"></a>
+</p>
+
+<p align="center"><img src="docs/demo.gif" alt="A real trial, replayed: Droid patches, the Prosecutor attacks, the gate rules NAUGHTY, round two ships NICE" width="100%" /></p>
+<p align="center"><sub>▲ A real recorded trial (no mocks): Factory Droid patches → Prosecutor's tests fail on the original code → <b>NAUGHTY</b> → Droid fixes the invariant → <b>NICE 94</b> → shipped with a gift receipt.</sub></p>
+
 <p align="center"><b>🎄 Live showcase:</b> <a href="https://sleighproof.vercel.app">sleighproof.vercel.app</a> (break the Toy Shop, replay real recorded trials) · <b>🎞 Deck:</b> <a href="deck/index.html">deck/index.html</a> · <a href="deck/sleighproof.pptx">.pptx</a></p>
 
 **Sleighproof** is a software factory that takes backlog fixes off your plate, and it is built so you can trust what comes out of it. Production files the ticket itself. A real **Factory Droid** writes the patch, headless, in an isolated sandbox. Then the patch goes **on trial**: a Claude **Prosecutor** writes adversarial tests built to break it, a **Defender** objects to unfair ones, and a **Judge** rules. A **deterministic gate** gets the final say, so the LLMs can't vote a red test green. Patches that fail are **Naughty** and go back to the Droid with the failing tests. Patches that pass are **Nice**: they ship to production with a signed **Gift Receipt**, and you can roll them back with one tap.
@@ -37,16 +46,47 @@
 
 ## Measured on real runs (Dec 13, 2026)
 
-| | Trial 1 | Trial 2 |
-|---|---|---|
-| Trigger | Elf on the Shelf (prod crash, `santa50`) | Elf on the Shelf (prod crash, from the shop UI) |
-| Round 1 | Droid fixed the crash in ~26 s → **NAUGHTY**: Prosecutor proved stacked/duplicate codes drive totals negative (5 red tests, all failed on the original code too) | **NAUGHTY** for the same bug class |
-| Round 2 | Droid fixed the invariant → **NICE 93/100**, 9/9 tests green × 3 sandbox runs | **NICE 93/100** |
-| Ticket → shipped | 141 s | ~130 s |
-| Court costs (Claude) + Droid | $0.26 | $0.24 |
-| Defender objections sustained | 0 (Judge overruled all) | 0 |
+| | Trial 1 | Trial 2 | Trial 3 | Trial 4 |
+|---|---|---|---|---|
+| Trigger | Elf on the Shelf (prod crash, `santa50`) | Elf (from the shop UI) | Elf (prod crash) | Elf (prod crash) |
+| Round 1 | Droid fixed the crash in ~26 s → **NAUGHTY**: stacked/duplicate codes drive totals negative (5 red tests, all failing on the original code too) | **NAUGHTY**, same bug class | **NAUGHTY**: 4 real money bugs | **NAUGHTY**: 4 real money bugs |
+| Round 2+ | **NICE 93** · 9/9 green × 3 runs | **NICE 93** | Prosecutor drifted into unrelated input validation (qty, toy ids) → NAUGHTY ×3 → **escalated to a human** | After we scoped the court to the ticket's bug class: **NICE 94** · 8/8 green × 3 runs |
+| Ticket → outcome | shipped in 141 s | shipped in ~130 s | human review | shipped in 149 s |
+| Cost (Claude court + Droid est.) | $0.26 | $0.24 | $0.38 | $0.24 |
+
+Trial 3 is in the table on purpose. It's why the Judge now **strikes out-of-scope tests and files them as follow-up tickets** instead of blocking the ship: the factory refills its own backlog rather than looping forever.
 
 The Droid's first patch was a correct, minimal fix for the ticket as written. It would have passed code review. It still let a $9.99 cart be charged -$15.00. **That's the gap Sleighproof closes.**
+
+## The tour
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/command.jpg" alt="Command deck"/><br/><sub><b>Command deck.</b> North Pole Board lanes, the Court Core reactor, live telemetry, and a QR into the production Toy Shop.</sub></td>
+<td width="50%"><img src="docs/screenshots/verdict-naughty.jpg" alt="Naughty verdict"/><br/><sub><b>NAUGHTY.</b> The Droid's first patch fixed the crash, but the Prosecutor proved stacked codes still drive totals negative. The hard gate fails, whatever the LLMs think.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/verdict-nice.jpg" alt="Nice verdict"/><br/><sub><b>NICE 94.</b> Round two: 8/8 tests green × 3 sandbox runs, blast radius 1 file, secret scan clean. Ships as a new live version.</sub></td>
+<td width="50%"><img src="docs/screenshots/receipt.jpg" alt="Gift receipt"/><br/><sub><b>Gift receipt.</b> SHA-256 of the diff, test digest, per-agent tokens and Factory credits, QR to the live build, one-tap <i>Return gift</i> rollback.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/shop-crash.jpg" alt="Toy shop crash" width="60%"/><br/><sub><b>Production files its own ticket.</b> <code>santa50</code> crashes checkout; Elf on the Shelf reports it and Autopilot convenes the court.</sub></td>
+<td width="50%"><img src="docs/screenshots/ledger.jpg" alt="Ledger"/><br/><sub><b>The Ledger.</b> Every trial is an append-only event log you can replay frame by frame, plus a release history you can swap live.</sub></td>
+</tr>
+</table>
+
+## Sleighproof vs. "just let the agent open a PR"
+
+| | Agent PR + human review | **Sleighproof** |
+|---|---|---|
+| Who files the ticket | A human | **Production** (Elf on the Shelf) |
+| Who checks the fix | A tired reviewer | **An adversarial Prosecutor** whose tests must first fail on the original code |
+| Can an LLM wave it through? | Often | **No.** A deterministic gate: any un-struck red test = NAUGHTY |
+| Scope creep | Blocks the PR | **Struck by the Judge and filed as a follow-up ticket** |
+| Flakes | Merged and found later | **3 parallel sandbox runs**; any flake = red |
+| Test tampering | Possible | **Detected and reverted** before the verdict |
+| Audit trail | PR comments | **Append-only ledger + SHA-256 gift receipt**, replayable |
+| Rollback | Revert PR, redeploy | **One tap** (Return gift / Re-gift) |
 
 ## Why
 

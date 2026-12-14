@@ -53,32 +53,33 @@ export default function Shop() {
     <main className="mx-auto w-full max-w-md flex-1 px-4 py-6">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold">🎄 North Pole Toy Shop</h1>
-          <p className="text-xs text-frost/60">Production · serving <span className="font-mono text-gold">v{version ?? '…'}</span></p>
+          <p className="hud-label">◉ production target · live</p>
+          <h1 className="font-display mt-1 text-xl font-black tracking-[0.14em] text-white">NORTH POLE <span className="text-cyan text-glow">TOY SHOP</span></h1>
+          <p className="font-mono text-[11px] uppercase tracking-wider text-frost/60">serving build <span className="text-cyan">v{version ?? '…'}</span></p>
         </div>
         <Link href="/" className="text-xs text-frost/50 hover:text-white">Board →</Link>
       </div>
       <div className="flex flex-col gap-2">
         {TOYS.map((t) => (
-          <div key={t.id} className="glass flex items-center gap-3 rounded-2xl p-3">
+          <div key={t.id} className="glass flex items-center gap-3 rounded-sm p-3">
             <span className="text-3xl">{t.emoji}</span>
             <div className="flex-1">
               <p className="font-medium">{t.name}</p>
-              <p className="text-sm text-frost/60">${t.price.toFixed(2)}</p>
+              <p className="font-mono text-sm text-cyan/80">${t.price.toFixed(2)}</p>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={() => setQty((q) => ({ ...q, [t.id]: Math.max(0, (q[t.id] || 0) - 1) }))} className="h-8 w-8 rounded-full bg-white/5">−</button>
+              <button onClick={() => setQty((q) => ({ ...q, [t.id]: Math.max(0, (q[t.id] || 0) - 1) }))} className="h-8 w-8 border border-cyan/20 bg-cyan/5 font-mono text-cyan hover:bg-cyan/15">−</button>
               <span className="w-5 text-center tabular-nums">{qty[t.id] || 0}</span>
-              <button onClick={() => setQty((q) => ({ ...q, [t.id]: (q[t.id] || 0) + 1 }))} className="h-8 w-8 rounded-full bg-white/5">+</button>
+              <button onClick={() => setQty((q) => ({ ...q, [t.id]: (q[t.id] || 0) + 1 }))} className="h-8 w-8 border border-cyan/20 bg-cyan/5 font-mono text-cyan hover:bg-cyan/15">+</button>
             </div>
           </div>
         ))}
       </div>
-      <div className="glass mt-4 rounded-2xl p-4">
+      <div className="glass mt-4 rounded-sm p-4">
         <p className="mb-2 text-sm text-frost/70">Promo codes <span className="text-frost/40">(try SANTA50, ELF20, COCOA10)</span></p>
         <div className="flex gap-2">
-          <input value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addCode()} placeholder="santa50" className="flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2 font-mono text-sm outline-none focus:border-gold/50" />
-          <button onClick={addCode} className="rounded-xl bg-white/10 px-3 text-sm">Add</button>
+          <input value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addCode()} placeholder="santa50" className="flex-1 border border-cyan/25 bg-black/40 px-3 py-2 font-mono text-sm outline-none focus:border-cyan/70 focus:shadow-[0_0_18px_-6px_#3df5ff]" />
+          <button onClick={addCode} className="btn-ghost">Add</button>
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {codes.map((c, i) => (
@@ -86,11 +87,11 @@ export default function Shop() {
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between text-sm"><span className="text-frost/60">Subtotal</span><span className="tabular-nums">${sub.toFixed(2)}</span></div>
-        <button onClick={checkout} disabled={busy || !items.length} className="mt-3 w-full rounded-xl bg-gradient-to-r from-naughty to-gold py-3 font-semibold text-night disabled:opacity-50">{busy ? 'Checking out…' : 'Checkout 🎁'}</button>
+        <button onClick={checkout} disabled={busy || !items.length} className="btn-holo mt-3 w-full py-3.5 text-[13px] disabled:opacity-50">{busy ? 'Checking out…' : 'Checkout 🎁'}</button>
       </div>
       <AnimatePresence>
         {res && (
-          <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className={`mt-4 rounded-2xl p-4 ${res.ok && res.result!.total >= 0 ? 'glow-green bg-nice/10' : 'glow-red shake bg-naughty/10'}`}>
+          <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className={`mt-4 border p-4 ${res.ok && res.result!.total >= 0 ? 'glow-green bg-nice/10' : 'glow-red shake bg-naughty/10'}`}>
             {res.ok && res.result!.total >= 0 ? (
               <>
                 <p className="font-semibold text-nice">✅ Order placed!</p>

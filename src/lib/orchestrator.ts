@@ -166,6 +166,14 @@ async function runTrial(trial: Trial, card: Card) {
     const counted = failing.filter((f) => !struck.has(f.name));
     emit(trial.id, 'judge', 'judge.ruling', { rulings: jr.rulings, summary: jr.summary, adjust: jr.adjust, struck: [...struck], usage: jr.usage });
     (trial as Trial & { lastRuling?: string }).lastRuling = jr.summary;
+    // struck-but-real concerns become follow-up backlog tickets (the factory refills its own backlog)
+    for (const r of jr.rulings.filter((x) => x.sustained && failing.some((f) => f.name === x.test))) {
+      const exists = state().cards.some((c) => c.title === `Follow-up: ${r.test}`);
+      if (!exists) {
+        const fc = createCard({ title: `Follow-up: ${r.test}`, body: `Spun off by Judge Kringle from ${trial.id} (round ${round}).\nReason struck from this trial: ${r.reason}`, source: 'sweep', labels: ['follow-up', 'court'] });
+        emit(trial.id, 'judge', 'judge.followup', { cardId: fc.id, title: fc.title });
+      }
+    }
 
     // ── 7. DETERMINISTIC GATE + NICE SCORE ─────────────────────────
     stage(trial, 'verdict');

@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in the factory, the court, or the gate is misbehaving.
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. If this is a **security issue** (prompt injection that changes a verdict, sandbox escape, test tampering, key exposure), do **not** open a public issue. Use [a private security advisory](https://github.com/vnmoorthy/sleighproof/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Elf on the Shelf (intake)
+        - Factory Droid patcher
+        - Court (Prosecutor / Defender / Judge)
+        - Sandbox runner
+        - Gate / Nice Score
+        - Ship / Gift Receipt / Rollback
+        - Ledger / Replay
+        - UI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Break the Toy Shop with code `santa50`
+        2. Open the trial
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: trial
+    attributes:
+      label: Trial / ledger ID (if any)
+      description: Found on the Gift Receipt or in the replay URL.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant server output or ledger entries. Remove API keys before pasting.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 26, Node 24.x, droid 1.x, local / sleighproof.vercel.app"
