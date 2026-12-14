@@ -39,7 +39,7 @@ export default function Shop() {
     const r: Result = await fetch('/api/shop/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items, codes: all }) }).then((r) => r.json());
     setRes(r);
     setBusy(false);
-    if (!r.ok) {
+    if (!r.ok && !(r as { infra?: boolean }).infra) {
       // 🧝 Elf on the Shelf — client error reporter
       const f = await fetch('/api/elf/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: r.error, stack: r.stack, context: { items, codes: all, version: r.version, page: '/shop' } }) }).then((x) => x.json());
       setFiled({ trialId: f.trialId || f.card?.trialId, deduped: f.deduped });
