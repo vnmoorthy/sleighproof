@@ -9,18 +9,18 @@ from lxml import etree
 
 OUT = "/Users/moorthy/Downloads/Projects/Sleigh the backlog/app/deck/sleighproof.pptx"
 
-NIGHT = RGBColor(0x07, 0x0D, 0x26)
-NAVY2 = RGBColor(0x13, 0x22, 0x4C)
-LINE = RGBColor(0x2B, 0x3F, 0x7A)
+NIGHT = RGBColor(0x02, 0x04, 0x0A)
+NAVY2 = RGBColor(0x0B, 0x14, 0x30)
+LINE = RGBColor(0x1D, 0x46, 0x60)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-MUTE = RGBColor(0xA9, 0xB8, 0xE0)
+MUTE = RGBColor(0xA9, 0xBE, 0xDF)
 DIM = RGBColor(0x6F, 0x83, 0xBB)
-GOLD = RGBColor(0xF6, 0xC4, 0x53)
-RED = RGBColor(0xFF, 0x4D, 0x5E)
-GREEN = RGBColor(0x2E, 0xE5, 0x9D)
+GOLD = RGBColor(0x3D, 0xF5, 0xFF)
+RED = RGBColor(0xFF, 0x33, 0x66)
+GREEN = RGBColor(0x39, 0xFF, 0x9C)
 BLUE = RGBColor(0x7A, 0xA2, 0xFF)
-CYAN = RGBColor(0x7F, 0xD8, 0xFF)
-VIOLET = RGBColor(0xB4, 0x8C, 0xFF)
+CYAN = RGBColor(0x3D, 0xF5, 0xFF)
+VIOLET = RGBColor(0xFF, 0x2B, 0xD6)
 DARK = RGBColor(0x1A, 0x14, 0x05)
 SANS = "Arial"
 MONO = "Menlo"
@@ -38,9 +38,9 @@ def bg(slide):
     fill.gradient()
     fill.gradient_angle = 90
     stops = fill.gradient_stops
-    stops[0].color.rgb = RGBColor(0x05, 0x0A, 0x1F)
+    stops[0].color.rgb = RGBColor(0x02, 0x04, 0x0A)
     stops[0].position = 0
-    stops[1].color.rgb = RGBColor(0x16, 0x24, 0x4F)
+    stops[1].color.rgb = RGBColor(0x07, 0x10, 0x26)
     stops[1].position = 1.0
     # snow dots
     import random
@@ -247,10 +247,11 @@ slides_anims = []
 
 # ============ 1 TITLE ============
 s = new_slide()
+s.shapes.add_picture('/Users/moorthy/Downloads/Projects/Sleigh the backlog/app/public/core.png', Inches(0.5), Inches(0.25), Inches(2.3), Inches(2.3))
 moon = box(s, 11.0, 0.55, 1.15, 1.15, fill=RGBColor(0xFF, 0xF4, 0xD6), line=None, shape=MSO_SHAPE.OVAL)
 moon2 = box(s, 11.35, 0.4, 1.15, 1.15, fill=RGBColor(0x08, 0x10, 0x2C), line=None, shape=MSO_SHAPE.OVAL)
 k = text(s, 0.5, 1.85, 12.33, 0.4, "SLEIGH THE BACKLOG · VERCEL × FACTORY × ORION · SF 2026", size=15, color=GOLD, bold=True, font=MONO, align=PP_ALIGN.CENTER)
-t = text(s, 0.5, 2.35, 12.33, 1.6, [[("Naughty", {"color": RED}), (" or ", {"color": MUTE, "bold": False, "size": 80}), ("Ship", {"color": GOLD})]], size=100, bold=True, align=PP_ALIGN.CENTER)
+t = text(s, 0.5, 2.35, 12.33, 1.6, [[("Sleigh", {"color": WHITE}), ("proof", {"color": GOLD})]], size=100, bold=True, align=PP_ALIGN.CENTER)
 tg = text(s, 0.5, 4.3, 12.33, 0.6, "No patch ships until it survives the trial.", size=32, color=WHITE, align=PP_ALIGN.CENTER)
 sb = text(s, 0.5, 4.95, 12.33, 0.5, "Sleigh your backlog. Sleep soundly for the holidays.", size=20, color=MUTE, italic=True, align=PP_ALIGN.CENTER)
 gnd = ground(s)
@@ -259,7 +260,7 @@ gh = box(s, 1.2, 5.0, 1.5, 0.62, fill=RGBColor(0x8A, 0x4F, 0x28), line=None, rad
 gh.rotation = -25
 gs = box(s, 1.95, 5.45, 0.18, 1.5, fill=RGBColor(0x6A, 0x38, 0x1A), line=None, radius=0.4)
 gs.rotation = -25
-st = stamp(s, 10.1, 5.45, 2.5, 0.9, "NICE ✓", GOLD, 8, size=38, fill=RGBColor(0x0B, 0x16, 0x38))
+st = stamp(s, 10.1, 5.45, 2.5, 0.9, "NICE ✓", GREEN, 8, size=38, fill=RGBColor(0x02, 0x04, 0x0A))
 footer(s, 1)
 set_transition(s, 0)
 set_animations(s, [(k, 100, "fade"), (t, 300, "zoom"), (tg, 800, "fly"), (sb, 1100, "fly"), (gh, 1400, "fly"), (gs, 1400, "fly"), (st, 1900, "zoom")])
